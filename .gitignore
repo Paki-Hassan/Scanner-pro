@@ -1,0 +1,22 @@
+# Dependencies
+node_modules/
+
+# Local tooling and test scratch files
+.tools/
+test/tmp/
+
+# Logs and debug output
+*.log
+npm-debug.log*
+
+# Environment and secrets
+.env
+.env.*
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.swp
+.idea/
+.vscode/

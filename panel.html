@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Passport Reader</title>
+    <link rel="stylesheet" href="panel.css" />
+  </head>
+  <body>
+    <header class="top">
+      <div class="mark" aria-hidden="true">P</div>
+      <div>
+        <h1>Passport Reader</h1>
+        <p>Read the two code lines at the bottom of a passport. The photo stays on this computer.</p>
+      </div>
+    </header>
+
+    <section id="drop" class="drop" tabindex="0">
+      <input id="file" type="file" accept="image/*,.pdf,application/pdf" multiple hidden />
+      <p class="drop-title">Drop a passport photo here</p>
+      <p class="hint">Use the full data page, including the two code lines at the bottom. Photos and PDFs both work.</p>
+      <button id="browse" type="button">Upload passport</button>
+      <p id="status" class="status" role="status"></p>
+    </section>
+
+    <section class="card">
+      <label for="mrz">Or paste the code lines</label>
+      <textarea id="mrz" rows="3" spellcheck="false" placeholder="P<..."></textarea>
+      <div class="row">
+        <button id="read-mrz" type="button">Read pasted lines</button>
+        <button id="sample" class="ghost" type="button">Try a sample</button>
+      </div>
+    </section>
+
+    <section id="result" class="card" hidden>
+      <div class="result-head">
+        <h2>This passport</h2>
+        <p id="check-summary"></p>
+      </div>
+      <img id="preview" alt="The page that was read, so you can compare it" />
+      <p class="hint">The picture is only here so you can compare it. It is not saved.</p>
+      <div class="grid">
+        <label>Surname <input id="surname" autocomplete="off" /></label>
+        <label>Given names <input id="given" autocomplete="off" /></label>
+        <label>Passport number <input id="number" autocomplete="off" /></label>
+        <label>Nationality <input id="nationality" maxlength="3" autocomplete="off" /></label>
+        <p id="nationality-label" class="hint"></p>
+        <label>Date of birth <input id="birth" type="date" /></label>
+        <label>Gender
+          <select id="sex">
+            <option value="M">M</option>
+            <option value="F">F</option>
+            <option value="X">X</option>
+          </select>
+        </label>
+        <label>Expiry date <input id="expiry" type="date" /></label>
+        <label>Date of issue <input id="issue" type="date" /></label>
+        <label>Issuing country <input id="issuer" maxlength="3" autocomplete="off" /></label>
+        <label>Personal ID <input id="personal" autocomplete="off" /></label>
+        <label>Phone <input id="phone" autocomplete="off" /></label>
+        <label>Title
+          <select id="title">
+            <option value="">None</option>
+            <option>MR</option>
+            <option>MS</option>
+            <option>MRS</option>
+            <option>MISS</option>
+            <option>MSTR</option>
+          </select>
+        </label>
+        <label>Airline <input id="airline" maxlength="2" value="YY" autocomplete="off" /></label>
+        <label>Sabre name number <input id="name-number" value="1.1" autocomplete="off" /></label>
+      </div>
+      <p class="hint">Date of issue and phone are not in the code lines. Type them when you need them in the spreadsheet.</p>
+
+      <div class="outputs">
+        <article>
+          <div class="row spread">
+            <h3>Details</h3>
+            <button type="button" data-copy="details">Copy</button>
+          </div>
+          <textarea id="out-details" readonly></textarea>
+        </article>
+        <article>
+          <div class="row spread">
+            <h3>Amadeus</h3>
+            <button type="button" data-copy="amadeus">Copy</button>
+          </div>
+          <textarea id="out-amadeus" readonly></textarea>
+        </article>
+        <article>
+          <div class="row spread">
+            <h3>Sabre</h3>
+            <button type="button" data-copy="sabre">Copy</button>
+          </div>
+          <textarea id="out-sabre" readonly></textarea>
+        </article>
+      </div>
+      <div class="row">
+        <button id="save-current" type="button">Add to this session</button>
+        <button id="copy-row" class="ghost" type="button">Copy Excel row</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="row spread">
+        <h2>This session</h2>
+        <button id="clear-session" class="ghost" type="button">Clear</button>
+      </div>
+      <p class="hint">Passengers stay in this list until you close the browser. Photos are not kept.</p>
+      <ul id="people"></ul>
+      <div class="row">
+        <button id="copy-table" type="button">Copy Excel table</button>
+        <button id="download-csv" class="ghost" type="button">Download CSV</button>
+      </div>
+    </section>
+
+    <p class="disclaimer">Check every field against the passport before you use it. A photo can misread a letter or a digit. Use this only for documents you are allowed to handle.</p>
+    <script type="module" src="panel.js"></script>
+  </body>
+</html>
